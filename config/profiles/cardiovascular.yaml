@@ -1,0 +1,80 @@
+id: cardiovascular
+name: Cardiovascular
+enabled: true
+market:
+  regions:
+    - Europe
+  sponsor_types:
+    - biopharma
+    - medical_device
+  indications:
+    - structural heart disease
+    - heart failure
+    - arrhythmia
+    - electrophysiology
+  languages:
+    - en
+    - de
+queries:
+  discovery:
+    - '"heart failure" clinical trial financing Europe'
+    - '"structural heart" pivotal study Europe'
+    - 'Kardiologie klinische Studie Finanzierung Europa'
+    - 'site:abbott.mediaroom.com VOYAGER TAVI structural heart clinical trial'
+    - 'site:ir.edwards.com structural heart clinical trial transcatheter'
+    - 'site:news.medtronic.com heart valve or heart failure clinical trial'
+  cordis: [heart failure, heart valve, arrhythmia]
+  eib: [cardiovascular, heart failure, heart valve, tricuspid, mitral valve, mitral heart valve, arrhythmia, aortic stenosis, cardiac, electrophysiology]
+  ted: [cardiovascular, heart failure, heart valve, arrhythmia, atrial fibrillation]
+  monitor:
+    - 'Phase 2 clinical study'
+    - 'pivotal clinical investigation'
+    - 'European expansion'
+sources:
+  - clinicaltrials_gov
+  - company_news
+  - openrouter_web_search
+  - eib
+  - cordis
+  - ted
+excluded_sources:
+  - who_ictrp
+capabilities:
+  - clinical_trial_management
+  - site_feasibility
+  - clinical_monitoring
+  - event_adjudication
+  - registry_support
+  - post_market_follow_up
+scoring:
+  fit: 25
+  upcoming_activity: 20
+  program_funding: 15
+  european_activity: 15
+  external_support_need: 10
+  evidence_quality: 10
+  recency: 5
+
+eib_projects:
+  '20260073': HIGHLIFE SAS
+  '20240862': TRICARES SAS
+company_publishers:
+  - www.berlinheals.com
+  - ir.cytokinetics.com
+  - abbott.mediaroom.com
+  - ir.edwards.com
+  - news.medtronic.com
+scoring_fit_terms: [cardiovascular, cardiac, structural heart, tricuspid, mitral valve, aortic stenosis, heart valve, atrial fibrillation]
+reviewed_programs:
+  tricares-topaz:
+    sponsor: TRiCares
+    title: TRiCares Topaz tricuspid valve program
+    registry_ids: [NCT05126030]
+    funding_project_ids: ['20240862']
+    rationale: The registry identifies the Topaz tricuspid valve and TRiCares as sponsor. The EIB sheet names TRICARES SAS and development of its transcatheter tricuspid valve. The grant or loan is linked at program level.
+  highlife-mitral:
+    sponsor: HighLife SAS
+    title: HighLife transseptal mitral valve program
+    registry_ids: [NCT04888247]
+    funding_project_ids: ['20260073']
+    rationale: The registry and EIB sheet name HighLife and its minimally invasive mitral valve program. This program-level link does not establish that the EIB funded the terminated HighFLO study.

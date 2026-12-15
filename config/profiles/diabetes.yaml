@@ -1,0 +1,50 @@
+id: diabetes
+name: Metabolic Diseases and Diabetes
+enabled: true
+market:
+  regions:
+    - Europe
+  sponsor_types:
+    - biopharma
+    - medical_device
+  indications:
+    - diabetes
+    - metabolic diseases
+  languages:
+    - en
+    - de
+queries:
+  discovery:
+    - diabetes clinical trial financing Europe
+    - metabolic disease clinical study Europe
+    - 'site:abbott.mediaroom.com continuous glucose monitoring diabetes clinical trial'
+    - 'site:news.medtronic.com diabetes clinical study'
+  cordis: [type 2 diabetes, type 1 diabetes, diabetic complications]
+  eib: [diabetes, diabetic, metabolic disease, glucose monitoring, insulin]
+  ted: [diabetes, diabetic, metabolic disease]
+  monitor:
+    - diabetes pivotal study planned
+sources:
+  - clinicaltrials_gov
+  - company_news
+  - openrouter_web_search
+  - cordis
+  - eib
+  - ted
+excluded_sources:
+  - who_ictrp
+capabilities:
+  - clinical_trial_management
+  - site_feasibility
+  - clinical_monitoring
+scoring:
+  fit: 25
+  upcoming_activity: 20
+  program_funding: 15
+  european_activity: 15
+  external_support_need: 10
+  evidence_quality: 10
+  recency: 5
+company_publishers:
+  - abbott.mediaroom.com
+  - news.medtronic.com

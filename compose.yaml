@@ -1,0 +1,85 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: sponsor_intelligence
+      POSTGRES_USER: sponsor_app
+      POSTGRES_PASSWORD: local_demo_only
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - sponsor_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sponsor_app -d sponsor_intelligence"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://sponsor_cardiovascular:${CRO_CARDIO_DB_PASSWORD:?Set CRO_CARDIO_DB_PASSWORD in .env}@db:5432/sponsor_intelligence
+      CRO_PROFILE: cardiovascular
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api_diabetes:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://sponsor_diabetes:${CRO_DIABETES_DB_PASSWORD:?Set CRO_DIABETES_DB_PASSWORD in .env}@db:5432/sponsor_intelligence_diabetes
+      CRO_PROFILE: diabetes
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  country_lookup_diabetes:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    command: ["python", "-m", "app.diabetes_country_worker"]
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://sponsor_diabetes:${CRO_DIABETES_DB_PASSWORD:?Set CRO_DIABETES_DB_PASSWORD in .env}@db:5432/sponsor_intelligence_diabetes
+      CRO_PROFILE: diabetes
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+    environment:
+      API_INTERNAL_URL: http://api:8000
+      DIABETES_API_INTERNAL_URL: http://api_diabetes:8000
+      UNSPLASH_ACCESS_KEY: ${UNSPLASH_ACCESS_KEY:-}
+    ports:
+      - "127.0.0.1:3001:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  sponsor_db:
