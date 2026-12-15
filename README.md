@@ -1,25 +1,47 @@
 # CRO Sponsor Intelligence Platform
 
-A local MVP for exploring potential clinical research sponsors using public sources. The application links companies to clinical studies and other signals so users can review the evidence and follow links to original sources.
+A portfolio MVP for exploring potential clinical research sponsors using public data. It brings companies, clinical studies and other signals into a review interface, with links back to their sources.
 
-## Features
+The project explores a CRO business-development question: how can a team find companies worth researching and understand the evidence behind each result?
 
-- Company Atlas for reviewing companies and linked studies.
-- Rules-based screening that explains why a company may warrant review.
-- Natural-language search over previously collected records: the model returns a structured plan that the application validates before executing a query.
-- AI-assisted web discovery and sponsor-country estimation. Estimates and potential matches require human review.
-- Separate cardiovascular and diabetes profiles, each with its own API service and PostgreSQL database in the local environment.
+## What the application does
 
-A relevant study is a research signal; it does not establish that a sponsor is seeking CRO services. This project is in development and is not a production-ready service.
+- **Company Atlas** brings together companies found in registry records and through web discovery. Where available, it links a company to relevant studies and screening details.
+- **Rules-based screening** presents reasons a company may warrant review. A linked or recruiting study is a research signal, not proof that a company needs CRO services.
+- **AI Search** interprets English questions over previously collected records. The model returns a structured search plan; the backend validates it and builds a controlled database query. AI Search does not perform live web searches.
+- **AI-assisted discovery** uses OpenRouter Web Search to help find company websites and estimate missing sponsor countries. Estimates and company classifications require verification.
+- **Therapeutic profiles** separate cardiovascular and diabetes data into profile-specific databases and API processes. The databases share a local PostgreSQL instance.
 
-## Technology
+## Architecture
 
-Python, FastAPI, SQLAlchemy, Alembic, Pydantic, PostgreSQL, Next.js, React, TypeScript, Tailwind CSS, Docker Compose, YAML and OpenRouter.
+```text
+Public sources ──> Python collectors ──> PostgreSQL databases
+                                             │
+Questions ──> AI search plan ──> validation ──> FastAPI
+                                             │
+                                  Next.js / React interface
+```
 
-## Local setup
+ClinicalTrials.gov, CORDIS, EIB, TED and selected company sources provide different types of records. The interface links results to available source evidence. OpenRouter is used for language interpretation and web-assisted discovery; filtering and buyer-fit screening use application logic.
 
-The project uses Docker Compose. Review `compose.yaml`, provide the required environment variables and database roles, and run migrations before starting profile services. Setup documentation is still being prepared. The frontend is available locally at `http://localhost:3001`, with profile routes under `/cardiovascular` and `/diabetes`.
+**Stack:** Python, FastAPI, SQLAlchemy, Alembic, Pydantic, PostgreSQL, Next.js, React, TypeScript, Tailwind CSS, Docker Compose, YAML and OpenRouter.
 
-OpenRouter features require an API key and may incur costs. Web search and model outputs should be verified against original sources.
+## Portfolio preview
 
-The local portfolio preview is in `promo-preview/` and can be served with `python3 -m http.server 8765 --directory promo-preview`.
+The presentation page lives in [`promo-preview/`](promo-preview/). To view it locally, run from the repository root:
+
+```bash
+python3 -m http.server 8765 --directory promo-preview
+```
+
+Open [http://localhost:8765](http://localhost:8765). Links to the application expect a separately configured local instance at `http://localhost:3001`.
+
+## Running the application
+
+The application is a local MVP. Its Docker Compose configuration requires profile-specific PostgreSQL databases, roles and credentials, plus database migrations. A repeatable clean-install procedure is still being prepared; `docker compose up` alone does not provision everything required.
+
+OpenRouter-dependent functionality needs an API key and can incur usage costs. The diabetes country lookup runs as a background service when enabled. Review the configuration and spending controls before starting it.
+
+## Scope and limitations
+
+Data can be incomplete, stale or estimated. Model-suggested country evidence is not always independently verified, and outputs need human review. The platform is under development; this repository does not represent a production-ready or publicly deployed service.
