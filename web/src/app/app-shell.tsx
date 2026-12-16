@@ -218,15 +218,15 @@ export default function AppShell({ children }: { children: ReactNode }) {
         className={`${mobileOpen ? "flex" : "hidden"} sidebar-gradient fixed inset-y-0 left-0 z-40 w-64 flex-col border-r border-zinc-200 dark:border-zinc-800 lg:flex`}
       >
         <div className="px-6 pb-7 pt-7">
-          <div className="brand-mark flex items-center gap-3">
-            <Radar aria-hidden="true" size={40} strokeWidth={1.8} className="shrink-0" stroke="url(#brand-radar-gradient)">
+          <Link href="/" onClick={onNavigate} aria-label="CRO Sponsor Intelligence home" className="brand-mark flex items-center gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]">
+            <Radar aria-hidden="true" size={40} strokeWidth={1.8} className="brand-radar shrink-0" stroke="url(#brand-radar-gradient)">
               <defs><linearGradient id="brand-radar-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="var(--brand-gradient-start)" /><stop offset="100%" stopColor="var(--brand-gradient-end)" /></linearGradient></defs>
             </Radar>
             <div>
               <div className="text-sm font-semibold tracking-[0.12em]">CRO</div>
               <div className="mt-1 text-[10px] font-medium tracking-[0.16em] text-zinc-500">SPONSOR <span className="brand-gradient-text">INTELLIGENCE</span></div>
             </div>
-          </div>
+          </Link>
           <div className="mt-7 border-t border-zinc-200 pt-5 dark:border-zinc-800">
             <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">Active profile</div>
             <div className="mt-1 text-sm font-medium text-zinc-900 dark:text-zinc-100" aria-live="polite">
@@ -271,7 +271,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
                     aria-expanded={dashboardExpanded}
                     aria-controls="dashboard-sections"
                     onClick={() => setDashboardExpanded((expanded) => !expanded)}
-                    className="flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-medium"
+                    className="sidebar-nav-item flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-medium"
                   >
                     <Icon name={item.icon} />
                     <span className="flex-1">{item.label}</span>
@@ -300,13 +300,13 @@ export default function AppShell({ children }: { children: ReactNode }) {
                 <Link
                   href={item.href}
                   aria-current={sectionPath === item.href ? "page" : undefined}
-                  className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium"
+                  className="sidebar-nav-item flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium"
                   onClick={onNavigate}
                 >
                   <Icon name={item.icon} />
                   <span>{item.label}</span>
                   {((item.href === "/leads" && leadCount !== null) || (item.href === "/approved-leads" && approvedCount !== null)) && (
-                    <span className="nav-count" aria-label={`${item.href === "/leads" ? leadCount : approvedCount} ${item.label}`}>
+                    <span className="nav-count" data-count-size={(item.href === "/leads" ? leadCount : approvedCount)! >= 1000 ? "large" : (item.href === "/leads" ? leadCount : approvedCount)! >= 100 ? "medium" : "small"} aria-label={`${item.href === "/leads" ? leadCount : approvedCount} ${item.label}`}>
                       {(item.href === "/leads" ? leadCount : approvedCount)!.toLocaleString()}
                     </span>
                   )}

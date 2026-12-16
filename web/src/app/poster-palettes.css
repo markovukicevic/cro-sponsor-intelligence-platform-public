@@ -723,3 +723,116 @@ html[data-theme="dark"] .minimal-poster[data-palette="moss-light"] {
   --poster-hover: var(--moss-light-25);
   --poster-focus: var(--moss-light-0);
 }
+
+
+
+
+
+/*!* Позадина: статични, замућени облаци топлих боја *!*/
+
+/*main {*/
+/*  position: relative;*/
+/*  isolation: isolate;*/
+/*  overflow: hidden;*/
+/*}*/
+
+/*main::before {*/
+/*  content: "";*/
+/*  position: absolute;*/
+/*  z-index: -1;*/
+/*  pointer-events: none;*/
+
+/*  top: 80px;*/
+/*  right: -5%;*/
+/*  width: min(1050px, 100%);*/
+/*  height: 1050px;*/
+
+/*  background:*/
+/*    radial-gradient(*/
+/*      ellipse at 68% 28%,*/
+/*      rgba(215, 151, 108, 0.18),*/
+/*      transparent 43%*/
+/*    ),*/
+/*    radial-gradient(*/
+/*      ellipse at 35% 64%,*/
+/*      rgba(230, 189, 145, 0.2),*/
+/*      transparent 45%*/
+/*    ),*/
+/*    radial-gradient(*/
+/*      ellipse at 73% 80%,*/
+/*      rgba(192, 127, 99, 0.1),*/
+/*      transparent 38%*/
+/*    );*/
+
+/*  filter: blur(45px);*/
+/*}*/
+
+
+/*!* Полупровидни градијент секција и двобојна ивица *!*/
+
+/*.hero,*/
+/*.section.alt {*/
+/*  background: linear-gradient(*/
+/*    to bottom left,*/
+/*    rgba(249, 251, 249, 0.79) 0%,*/
+/*    rgba(243, 247, 244, 0.79) 52%,*/
+/*    rgba(237, 243, 239, 0.79) 100%*/
+/*  );*/
+
+/*  border: 0;*/
+
+/*  box-shadow:*/
+/*    inset 0 1px 0 #c6d2cb,*/
+/*    inset 0 2px 0 #fff;*/
+/*}*/
+
+
+/*!* Анимирани градијент на тексту „through public data“ *!*/
+
+/*.glow-text {*/
+/*  color: #955329;*/
+/*  display: inline-block;*/
+
+/*  background-image: linear-gradient(*/
+/*    100deg,*/
+/*    #a65d33 0%,*/
+/*    #c77d4b 20%,*/
+/*    #e0a16c 30%,*/
+/*    #c77d4b 40%,*/
+/*    #a65d33 50%,*/
+/*    #c77d4b 70%,*/
+/*    #e0a16c 80%,*/
+/*    #c77d4b 90%,*/
+/*    #a65d33 100%*/
+/*  );*/
+
+/*  background-size: 250% 100%;*/
+/*  background-clip: text;*/
+/*  -webkit-background-clip: text;*/
+/*  -webkit-text-fill-color: transparent;*/
+
+/*  filter: drop-shadow(0 0 7px rgba(255, 180, 112, 0.25));*/
+/*  animation: shimmer 24s linear infinite;*/
+
+/*  padding: 0 0.06em 0.06em;*/
+/*  margin: 0 -0.06em -0.06em;*/
+/*}*/
+
+/*@keyframes shimmer {*/
+/*  from {*/
+/*    background-position: 0% 0;*/
+/*  }*/
+
+/*  to {*/
+/*    background-position: 166.6667% 0;*/
+/*  }*/
+/*}*/
+
+
+/*!* Искључује анимацију када је укључено смањење покрета *!*/
+
+/*@media (prefers-reduced-motion: reduce) {*/
+/*  .glow-text {*/
+/*    animation: none;*/
+/*  }*/
+/*}*/

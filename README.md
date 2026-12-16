@@ -40,6 +40,8 @@ Open [http://localhost:8765](http://localhost:8765). Links to the application ex
 
 The application is a local MVP. Its Docker Compose configuration requires profile-specific PostgreSQL databases, roles and credentials, plus database migrations. A repeatable clean-install procedure is still being prepared; `docker compose up` alone does not provision everything required.
 
+See [deployment notes](DEPLOYMENT.md) for the static portfolio preview and the application's current hosting limitations.
+
 OpenRouter-dependent functionality needs an API key and can incur usage costs. The diabetes country lookup runs as a background service when enabled. Review the configuration and spending controls before starting it.
 
 ## Scope and limitations
