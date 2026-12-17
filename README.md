@@ -59,12 +59,30 @@ Open [http://localhost:8765](http://localhost:8765). Links to the application ex
 
 ## Running the application
 
-The application is a local MVP. Its Docker Compose configuration requires profile-specific PostgreSQL databases, roles and credentials, plus database migrations. A repeatable clean-install procedure is still being prepared; `docker compose up` alone does not provision everything required.
+Docker Compose is required. From a fresh clone, create a local environment file and generate two independent database passwords (the commands below use hexadecimal values so they are safe in database URLs):
 
-See [deployment notes](DEPLOYMENT.md) for the static portfolio preview and the application's current hosting limitations.
+```bash
+cp .env.example .env
+```
 
-OpenRouter-dependent functionality needs an API key and can incur usage costs. The diabetes country lookup runs as a background service when enabled. Review the configuration and spending controls before starting it.
+Generate two passwords with `openssl rand -hex 24` and replace the two example values in `.env`. Leave the optional provider keys empty for an initial smoke test.
+
+```bash
+docker compose up -d --wait db
+docker compose build api api_diabetes web
+docker compose run --rm --no-deps api alembic upgrade head
+docker compose run --rm --no-deps api_diabetes alembic upgrade head
+docker compose up -d --wait api api_diabetes web
+```
+
+Open [Cardiovascular](http://localhost:3001/cardiovascular) or [Metabolic Diseases & Diabetes](http://localhost:3001/diabetes). The initial databases are empty; collect source records from the dashboard when ready. The initialization script creates profile databases and roles only on a fresh PostgreSQL volume. Existing installations must provision them separately; preserve existing data.
+
+OpenRouter-dependent functionality needs an API key and can incur usage costs. The optional `country_lookup_diabetes` service can be started explicitly after reviewing its configuration and spending controls. See [deployment notes](DEPLOYMENT.md) for hosting limitations.
 
 ## Scope and limitations
 
 Data can be incomplete, stale or estimated. Model-suggested country evidence is not always independently verified, and outputs need human review. The platform is under development; this repository is a development snapshot, and the hosted instance is intended for demonstration rather than production use.
+
+## License
+
+The project code is available under the [MIT License](LICENSE). Third-party dependencies and source data retain their respective terms.

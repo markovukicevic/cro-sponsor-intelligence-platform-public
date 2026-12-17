@@ -5,10 +5,13 @@ services:
       POSTGRES_DB: sponsor_intelligence
       POSTGRES_USER: sponsor_app
       POSTGRES_PASSWORD: local_demo_only
+      CRO_CARDIO_DB_PASSWORD: ${CRO_CARDIO_DB_PASSWORD:?Set CRO_CARDIO_DB_PASSWORD in .env}
+      CRO_DIABETES_DB_PASSWORD: ${CRO_DIABETES_DB_PASSWORD:?Set CRO_DIABETES_DB_PASSWORD in .env}
     ports:
       - "127.0.0.1:5435:5432"
     volumes:
       - sponsor_db:/var/lib/postgresql/data
+      - ./scripts/init-profile-databases.sh:/docker-entrypoint-initdb.d/10-init-profiles.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U sponsor_app -d sponsor_intelligence"]
       interval: 5s
