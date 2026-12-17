@@ -48,16 +48,6 @@ ClinicalTrials.gov, CORDIS, EIB, TED and selected company sources provide differ
 
 **Stack:** Python, FastAPI, SQLAlchemy, Alembic, Pydantic, PostgreSQL, Next.js, React, TypeScript, Tailwind CSS, Docker Compose, YAML and OpenRouter.
 
-## Portfolio preview
-
-The presentation page lives in [`promo-preview/`](promo-preview/). To view it locally, run from the repository root:
-
-```bash
-python3 -m http.server 8765 --directory promo-preview
-```
-
-Open [http://localhost:8765](http://localhost:8765). Links to the application expect a separately configured local instance at `http://localhost:3001`.
-
 ## Scope and limitations
 
 Data can be incomplete, stale or estimated. Model-suggested country evidence is not always independently verified, and outputs need human review. The platform is under development; this repository is a development snapshot, and the hosted instance is intended for demonstration rather than production use.
