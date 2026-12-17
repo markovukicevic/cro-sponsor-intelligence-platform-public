@@ -8,6 +8,7 @@ The project explores a CRO business-development question: how can a team find co
 
 Explore the hosted portfolio demo and try AI Search with the available collected data:
 
+- [Project presentation](https://markovu.com/projects/cro-sip/)
 - [Cardiovascular](https://cro-sip.markovu.com/cardiovascular)
 - [Metabolic Diseases & Diabetes](https://cro-sip.markovu.com/diabetes)
 
@@ -56,28 +57,6 @@ python3 -m http.server 8765 --directory promo-preview
 ```
 
 Open [http://localhost:8765](http://localhost:8765). Links to the application expect a separately configured local instance at `http://localhost:3001`.
-
-## Running the application
-
-Docker Compose is required. From a fresh clone, create a local environment file and generate two independent database passwords (the commands below use hexadecimal values so they are safe in database URLs):
-
-```bash
-cp .env.example .env
-```
-
-Generate two passwords with `openssl rand -hex 24` and replace the two example values in `.env`. Leave the optional provider keys empty for an initial smoke test.
-
-```bash
-docker compose up -d --wait db
-docker compose build api api_diabetes web
-docker compose run --rm --no-deps api alembic upgrade head
-docker compose run --rm --no-deps api_diabetes alembic upgrade head
-docker compose up -d --wait api api_diabetes web
-```
-
-Open [Cardiovascular](http://localhost:3001/cardiovascular) or [Metabolic Diseases & Diabetes](http://localhost:3001/diabetes). The initial databases are empty; collect source records from the dashboard when ready. The initialization script creates profile databases and roles only on a fresh PostgreSQL volume. Existing installations must provision them separately; preserve existing data.
-
-OpenRouter-dependent functionality needs an API key and can incur usage costs. The optional `country_lookup_diabetes` service can be started explicitly after reviewing its configuration and spending controls. See [deployment notes](DEPLOYMENT.md) for hosting limitations.
 
 ## Scope and limitations
 
