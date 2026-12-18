@@ -21,6 +21,7 @@ The platform is under active development. The hosted demo and this public source
 - **AI Search** interprets English questions over previously collected records. The model returns a structured search plan; the backend validates it and builds a controlled database query. AI Search does not perform live web searches.
 - **AI-assisted discovery** uses OpenRouter Web Search to help find company websites and estimate missing sponsor countries. Estimates and company classifications require verification.
 - **Therapeutic profiles** separate cardiovascular and diabetes data into profile-specific databases and API processes. The databases share a local PostgreSQL instance.
+- **AI observability** in the private development version provides profile-specific views of AI requests and runs, models, schedules, latency, token usage and reported cost when available. Historical metrics may be incomplete. This internal operational view is not exposed in the public demo.
 
 ## Research domains
 
